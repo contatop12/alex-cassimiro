@@ -91,7 +91,7 @@ function floating(ctx: Ctx): string {
 function consentBanner(ctx: Ctx): string {
   if (!site.gtmId) return '';
   const c = ctx.t.consent;
-  return `<div class="consent" role="region" aria-label="Cookies" hidden data-consent><p>${e(c.text)} <a href="${path('privacy', ctx.lang)}">${e(c.policy)}</a></p><div class="btn-row"><button type="button" class="btn btn-primary btn-sm" data-consent-accept>${e(c.accept)}</button><button type="button" class="btn btn-ghost btn-sm" data-consent-reject>${e(c.reject)}</button></div></div>`;
+  return `<div class="consent" role="region" aria-label="Cookies" hidden data-consent><p>${e(c.text)} <a href="${path('privacy', ctx.lang)}">${e(c.policy)}</a></p><div class="btn-row"><button type="button" class="btn btn-primary btn-sm" data-consent-accept>${e(c.accept)}</button><button type="button" class="consent-reject" data-consent-reject>${e(c.reject)}</button></div></div>`;
 }
 
 export function layout(ctx: Ctx, o: LayoutOpts, assets: Assets): string {

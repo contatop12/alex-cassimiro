@@ -1,6 +1,6 @@
 /**
  * Medição sem dados pessoais.
- * - Eventos vão para window.dataLayer (lidos pelo GTM, se configurado e consentido).
+ * - Eventos vão para window.dataLayer (lidos pelo GTM, se configurado e enquanto não houver recusa).
  * - Parâmetros de campanha (UTM, gclid, fbclid) são guardados na sessão para atribuir o lead.
  * - Nunca enviamos nome, e-mail, telefone ou texto do briefing para GA4/GTM.
  */
@@ -93,7 +93,33 @@ function initClicks() {
   });
 }
 
-/** Consentimento (modo básico): o GTM só é carregado depois do aceite. */
+/** Cookies de medição que o GTM/GA4 deixam no navegador. */
+const TRACKING_COOKIE = /^(_ga|_gid|_gat|_gcl|_gac|_fbp|_fbc)/;
+const SIGNALS = ['ad_storage', 'ad_user_data', 'ad_personalization', 'analytics_storage'] as const;
+
+function clearTrackingCookies() {
+  const host = location.hostname.split('.');
+  // As tags gravam no domínio registrável: tenta o host e cada domínio pai.
+  const domains = host.map((_, i) => host.slice(i).join('.')).filter((d) => d.includes('.'));
+  for (const pair of document.cookie.split(';')) {
+    const name = pair.split('=')[0]?.trim() ?? '';
+    if (!TRACKING_COOKIE.test(name)) continue;
+    const gone = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+    // biome-ignore lint/suspicious/noDocumentCookie: apagar cookies de medição; a Cookie Store API não cobre todos os navegadores
+    document.cookie = gone;
+    for (const d of domains) {
+      // biome-ignore lint/suspicious/noDocumentCookie: idem
+      document.cookie = `${gone}; domain=.${d}`;
+    }
+  }
+}
+
+/**
+ * Consentimento (padrão da agência): a medição liga na primeira visita e só para quando o visitante
+ * recusa. O padrão do Consent Mode (`granted`, ou `denied` se há recusa guardada) é definido no
+ * script inline do <head>. "Recusar" guarda a escolha, avisa o Consent Mode, apaga os cookies e
+ * recarrega (um contêiner carregado não se descarrega); com a recusa guardada o GTM nem é injetado.
+ */
 function initConsent() {
   const gtmId = document.body.dataset.gtm;
   const banner = document.querySelector<HTMLElement>('[data-consent]');
@@ -104,9 +130,10 @@ function initConsent() {
   } catch {
     choice = null;
   }
+  let loaded = false;
   const loadGtm = () => {
-    const w = window as unknown as { gtag?: (...a: unknown[]) => void };
-    w.gtag?.('consent', 'update', { analytics_storage: 'granted' });
+    if (loaded) return;
+    loaded = true;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     const s = document.createElement('script');
@@ -114,24 +141,34 @@ function initConsent() {
     s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
     document.head.appendChild(s);
   };
-  const save = (v: string) => {
+  /** Devolve se a escolha ficou guardada (false: vale só para esta página). */
+  const save = (v: string): boolean => {
     try {
       localStorage.setItem(CONSENT_KEY, v);
+      return true;
     } catch {
-      /* sem armazenamento: a escolha vale só para esta página */
+      return false;
     }
   };
-  if (choice === 'granted') return loadGtm();
-  if (choice === 'denied') return;
+  const consentUpdate = (v: 'granted' | 'denied') => {
+    const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+    w.gtag?.('consent', 'update', Object.fromEntries(SIGNALS.map((k) => [k, v])));
+  };
+
+  if (choice !== 'denied') loadGtm();
+  if (choice === 'granted' || choice === 'denied') return;
   banner.hidden = false;
   banner.querySelector('[data-consent-accept]')?.addEventListener('click', () => {
     save('granted');
     banner.hidden = true;
-    loadGtm();
   });
   banner.querySelector('[data-consent-reject]')?.addEventListener('click', () => {
-    save('denied');
+    const persisted = save('denied');
+    consentUpdate('denied');
+    clearTrackingCookies();
     banner.hidden = true;
+    // Sem armazenamento a recarga só traria a tag de volta.
+    if (loaded && persisted) location.reload();
   });
 }
 

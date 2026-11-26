@@ -89,7 +89,7 @@ const inline = {
     ],
   }),
   consent:
-    "window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});",
+    "window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var d='granted';try{if(localStorage.getItem('ac_consent')==='denied')d='denied'}catch(e){}gtag('consent','default',{ad_storage:d,ad_user_data:d,ad_personalization:d,analytics_storage:d});",
 };
 const assets: Assets = { css, js: jsUrl, inline };
 

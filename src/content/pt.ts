@@ -298,10 +298,10 @@ export const pt: Dict = {
     creditPrefix: 'Desenvolvido por',
   },
   consent: {
-    text: 'Usamos cookies de medição para entender quais páginas ajudam empresas a encontrar as palestras. Nenhum dado do formulário é enviado para essas ferramentas.',
-    accept: 'Aceitar medição',
+    text: 'Usamos cookies para medir a audiência do site e melhorar sua experiência.',
+    accept: 'Aceitar',
     reject: 'Recusar',
-    policy: 'Política de privacidade',
+    policy: 'Política de Privacidade',
   },
   form: {
     title: 'Pedido de proposta',
@@ -899,8 +899,8 @@ export const pt: Dict = {
       analytics: {
         title: 'Cookies e medição de audiência',
         paragraphs: [
-          'Ferramentas de medição (Google Tag Manager e Google Analytics) só são carregadas depois que você aceita no aviso de cookies. Elas registram páginas visitadas e cliques em botões de contato, sem dados digitados no formulário.',
-          'Você pode recusar a medição sem prejuízo para o uso do site.',
+          'Ferramentas de medição (Google Tag Manager e Google Analytics) são carregadas desde a primeira visita e deixam de funcionar quando você escolhe "Recusar" no aviso de cookies. Elas registram páginas visitadas e cliques em botões de contato, sem dados digitados no formulário.',
+          'Você pode recusar a medição a qualquer momento, sem prejuízo para o uso do site. A recusa fica guardada neste navegador e os cookies de medição são apagados.',
         ],
       },
     },

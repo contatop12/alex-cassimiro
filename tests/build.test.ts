@@ -186,3 +186,20 @@ describe.skipIf(!built)('HTML gerado', () => {
     }
   });
 });
+
+/** Só roda quando o build foi feito com PUBLIC_GTM_ID (o aviso de cookies só existe com GTM). */
+describe.skipIf(!built || !site.gtmId)('Aviso de cookies (opt-out)', () => {
+  for (const lang of langs) {
+    it(`${routes.home[lang]} mede desde a primeira visita e oferece Aceitar e Recusar`, () => {
+      const html = read(routes.home[lang]);
+      expect(html).toContain("localStorage.getItem('ac_consent')==='denied'");
+      expect(html).toContain("var d='granted'");
+      expect(html).not.toContain("ad_storage:'denied'");
+      const accept = html.indexOf('data-consent-accept');
+      const reject = html.indexOf('data-consent-reject');
+      expect(accept).toBeGreaterThan(0);
+      expect(reject).toBeGreaterThan(accept);
+      expect(html).toMatch(/<button type="button" class="consent-reject" data-consent-reject>/);
+    });
+  }
+});

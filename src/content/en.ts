@@ -293,8 +293,8 @@ export const en: Dict = {
     creditPrefix: 'Developed by',
   },
   consent: {
-    text: 'We use measurement cookies to understand which pages help companies find these talks. No form data is sent to these tools.',
-    accept: 'Accept measurement',
+    text: 'We use cookies to measure site traffic and improve your experience.',
+    accept: 'Accept',
     reject: 'Decline',
     policy: 'Privacy policy',
   },
@@ -880,8 +880,8 @@ export const en: Dict = {
       analytics: {
         title: 'Cookies and audience measurement',
         paragraphs: [
-          'Measurement tools (Google Tag Manager and Google Analytics) are loaded only after you accept in the cookie notice. They record pages visited and clicks on contact buttons, without any data typed into the form.',
-          'You can decline measurement without any impact on your use of the website.',
+          'Measurement tools (Google Tag Manager and Google Analytics) are loaded from your first visit and stop working when you choose "Decline" in the cookie notice. They record pages visited and clicks on contact buttons, without any data typed into the form.',
+          'You can decline measurement at any time, without any impact on your use of the website. Your choice is kept in this browser and the measurement cookies are deleted.',
         ],
       },
     },

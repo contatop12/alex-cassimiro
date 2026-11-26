@@ -92,7 +92,7 @@ Teste local com destino de teste: crie `.dev.vars` com `LEAD_WEBHOOK_URL=http://
 
 ## Medição (GA4/GTM)
 
-Defina `PUBLIC_GTM_ID` no ambiente de build. Com ele, o site mostra o aviso de cookies e só carrega o GTM após aceite (Consent Mode com padrão negado); a política de privacidade passa a incluir a seção de medição. Eventos em `dataLayer`, **sem dados pessoais nem texto do briefing**:
+Defina `PUBLIC_GTM_ID` no ambiente de build. Com ele, o site mede desde a primeira visita (Consent Mode com padrão concedido, GTM carregado direto) e mostra o aviso de cookies com "Aceitar" e "Recusar"; a recusa (`ac_consent=denied`) desliga o GTM, apaga os cookies de medição e vale em todas as páginas; a política de privacidade passa a incluir a seção de medição. Eventos em `dataLayer`, **sem dados pessoais nem texto do briefing**:
 
 | Evento               | Quando                                            | Parâmetros                                                                              |
 | -------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -159,5 +159,5 @@ CI do GitHub (`.github/workflows/ci.yml`) roda typecheck, lint, build e testes e
 - [ ] Search Console: propriedade de domínio verificada, `sitemap.xml` enviado, inspeção de URL de `/`, `/en/` e `/es/` e de uma página interna por idioma.
 - [ ] Bing Webmaster Tools (importar do Search Console).
 - [ ] Teste de pré-visualização social (LinkedIn Post Inspector, WhatsApp) das páginas principais.
-- [ ] GTM publicado com consentimento; conferir `generate_lead` no DebugView.
+- [ ] GTM publicado; conferir `generate_lead` no DebugView.
 - [ ] Rodar PageSpeed Insights nas páginas de destino dos anúncios; acompanhar Core Web Vitals reais após 28 dias.

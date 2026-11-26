@@ -2340,8 +2340,42 @@ details[open]::details-content {
 .consent[hidden] {
   display: none;
 }
+@media (max-width: 760px) {
+  /* A barra fixa de CTA sobe do rodapé: o aviso sobe junto e não fica coberto */
+  .sticky-cta.is-visible ~ .consent {
+    bottom: calc(5.4rem + env(safe-area-inset-bottom));
+  }
+  .is-contact .sticky-cta.is-visible ~ .consent {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .consent {
+      transition: bottom 0.45s var(--ease);
+    }
+  }
+}
 .consent a {
   color: var(--blue);
+}
+.consent-reject {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.consent-reject:hover {
+  color: var(--ink);
+}
+.consent-reject:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 /* ==========================================================================

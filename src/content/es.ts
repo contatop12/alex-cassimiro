@@ -302,8 +302,8 @@ export const es: Dict = {
     creditPrefix: 'Desarrollado por',
   },
   consent: {
-    text: 'Usamos cookies de medición para entender qué páginas ayudan a las empresas a encontrar las conferencias. Ningún dato del formulario se envía a estas herramientas.',
-    accept: 'Aceptar medición',
+    text: 'Usamos cookies para medir la audiencia del sitio y mejorar su experiencia.',
+    accept: 'Aceptar',
     reject: 'Rechazar',
     policy: 'Política de privacidad',
   },
@@ -934,8 +934,8 @@ export const es: Dict = {
       analytics: {
         title: 'Cookies y medición de audiencia',
         paragraphs: [
-          'Las herramientas de medición (Google Tag Manager y Google Analytics) solo se cargan después de que usted acepta en el aviso de cookies. Registran las páginas visitadas y los clics en los botones de contacto, sin datos escritos en el formulario.',
-          'Usted puede rechazar la medición sin perjuicio para el uso del sitio.',
+          'Las herramientas de medición (Google Tag Manager y Google Analytics) se cargan desde la primera visita y dejan de funcionar cuando usted elige "Rechazar" en el aviso de cookies. Registran las páginas visitadas y los clics en los botones de contacto, sin datos escritos en el formulario.',
+          'Usted puede rechazar la medición en cualquier momento, sin perjuicio para el uso del sitio. Su elección se guarda en este navegador y las cookies de medición se eliminan.',
         ],
       },
     },
